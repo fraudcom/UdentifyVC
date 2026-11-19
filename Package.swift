@@ -12,14 +12,14 @@ let package = Package(
             targets: ["UdentifyVC"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/fraudcom/UdentifyCommons.git", exact: "26.3.0928"),
+        .package(url: "https://github.com/fraudcom/UdentifyCommons.git", exact: "26.4.1119-beta"),
         .package(url: "https://github.com/livekit/webrtc-xcframework.git", exact: "144.7559.3"),
     ],
     targets: [
         .binaryTarget(
             name: "UdentifyVC",
-            url: "https://api.github.com/repos/fraudcom/mobile/releases/assets/595145619.zip",
-            checksum: "aafeb1047be1c2fe590a834d0cd530923089abc2ce1835f126a755dc89036329"
+            url: "https://api.github.com/repos/fraudcom/mobile/releases/assets/768244313.zip",
+            checksum: "1ccf8d0ec266b1df4429e019eb2851f8b713f7d3e2e91f329af7b9a851cce69e"
         )
     ]
 )
