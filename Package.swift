@@ -12,14 +12,14 @@ let package = Package(
             targets: ["UdentifyVC", "RustLiveKitFFI", "UdentifyVCDependencies"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/fraudcom/UdentifyCommons.git", exact: "26.3.0928"),
+        .package(url: "https://github.com/fraudcom/UdentifyCommons.git", exact: "26.4.1202"),
         .package(url: "https://github.com/livekit/webrtc-xcframework.git", exact: "150.7871.4"),
     ],
     targets: [
         .binaryTarget(
             name: "UdentifyVC",
-            url: "https://api.github.com/repos/fraudcom/mobile/releases/assets/595145619.zip",
-            checksum: "aafeb1047be1c2fe590a834d0cd530923089abc2ce1835f126a755dc89036329"
+            url: "https://api.github.com/repos/fraudcom/mobile/releases/assets/821811131.zip",
+            checksum: "9e300491939695fa32e738562ea68cd0332863938a71df8a2d96e6c4bf3f4efc"
         ),
         // The LiveKit Swift SDK is compiled into UdentifyVC. The two LiveKit binaries it loads at
         // runtime, RustLiveKitFFI and LiveKitWebRTC, come with this package at the versions
