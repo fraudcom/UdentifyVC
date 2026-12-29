@@ -18,39 +18,50 @@ UdentifyVC lets a customer join a live video call with a Udentify agent from ins
 
 ## 📦 Installation
 
-UdentifyVC ships as a prebuilt binary framework. It needs [UdentifyCommons](https://github.com/fraudcom/UdentifyCommons) and the LiveKitWebRTC package.
+UdentifyVC ships as a prebuilt binary framework. It needs [UdentifyCommons](https://github.com/fraudcom/UdentifyCommons), which you add yourself, and two LiveKit frameworks, LiveKitWebRTC and RustLiveKitFFI, which are delivered with UdentifyVC.
 
 > [!IMPORTANT]
 > Use the same release of UdentifyVC and UdentifyCommons. Mixing releases makes the app fail at launch.
 
 > [!CAUTION]
-> Do not add `livekit/client-sdk-swift` to your app. The LiveKit Swift SDK is already compiled into UdentifyVC; adding it again causes duplicate-symbol build errors.
+> Do not add `livekit/client-sdk-swift` or `livekit/webrtc-xcframework` to your app. UdentifyVC carries LiveKit with it; using LiveKit separately in the same app is not supported.
 
 ### Swift Package Manager (SPM)
-Add the following dependency to your `Package.swift`:
+Add UdentifyVC and UdentifyCommons at the same version to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/fraudcom/UdentifyVC.git", exact: "x.y.z")
+    .package(url: "https://github.com/fraudcom/UdentifyVC.git", exact: "x.y.z"),
+    .package(url: "https://github.com/fraudcom/UdentifyCommons.git", exact: "x.y.z")
 ]
+```
+
+Then add both products to your target:
+
+```swift
+.target(
+    name: "YourTarget",
+    dependencies: [
+        .product(name: "UdentifyVC", package: "UdentifyVC"),
+        .product(name: "UdentifyCommons", package: "UdentifyCommons")
+    ]
+)
 ```
 
 Or in Xcode:
 1. Go to **File > Add Package Dependencies**.
 2. Enter the repository URL: `https://github.com/fraudcom/UdentifyVC.git`.
-3. Select **Exact Version**, enter the release and add the package.
+3. Select **Exact Version**, enter the release and add the package to your app target.
+4. Repeat for `https://github.com/fraudcom/UdentifyCommons.git` with the same version.
 
-Also add UdentifyCommons at the same version, and LiveKitWebRTC at the exact version UdentifyVC was built against:
+UdentifyCommons is not added automatically, and SPM does not check that its version matches UdentifyVC. LiveKitWebRTC and RustLiveKitFFI come with the UdentifyVC package; do not add them yourself.
 
-```swift
-.package(url: "https://github.com/fraudcom/UdentifyCommons.git", exact: "x.y.z"),
-.package(url: "https://github.com/livekit/webrtc-xcframework.git", exact: "144.7559.3")
-```
+> [!NOTE]
+> **Upgrading from an earlier release:** if you added the `webrtc-xcframework` package before, remove it under **Project > Package Dependencies**.
 
 ### Manual (xcframework)
-1. Drag `UdentifyVC.xcframework` and `UdentifyCommons.xcframework` into your project.
-2. Set both to **Embed & Sign** under **Targets > General > Frameworks, Libraries, and Embedded Content**.
-3. Go to **File > Add Package Dependencies**, enter `https://github.com/livekit/webrtc-xcframework.git` and choose **Exact Version** `144.7559.3`.
+1. Drag `UdentifyVC.xcframework`, `LiveKitWebRTC.xcframework`, `RustLiveKitFFI.xcframework` and `UdentifyCommons.xcframework` into your project. Take all of them from the same release.
+2. Set all four to **Embed & Sign** under **Targets > General > Frameworks, Libraries, and Embedded Content**. If one is missing, the app fails at launch.
 
 ### Add the call screen strings
 The SDK ships no strings of its own. Add these keys to your `Localizable.strings`. Without them the waiting screen shows the raw keys. Keep the `%d` placeholder when you translate.
@@ -193,8 +204,9 @@ VCCameraController.onMicrophoneStateChanged = { [weak self] isEnabled in
 A Udentify agent can run OCR, NFC, face and hologram checks during the call. Pass `liveKYCOptions` when you create the controller; see [UdentifyLiveKYC](https://github.com/fraudcom/UdentifyLiveKYC).
 
 ## 🛠 Dependencies
-- [UdentifyCommons](https://github.com/fraudcom/UdentifyCommons)
-- [LiveKitWebRTC](https://github.com/livekit/webrtc-xcframework) `144.7559.3`
+- [UdentifyCommons](https://github.com/fraudcom/UdentifyCommons): add it yourself, at the same version as UdentifyVC
+- [LiveKitWebRTC](https://github.com/livekit/webrtc-xcframework): delivered with UdentifyVC
+- [RustLiveKitFFI](https://github.com/livekit/livekit-uniffi-xcframework): delivered with UdentifyVC
 
 ## 📄 License
 
@@ -214,11 +226,11 @@ Compiled into UdentifyVC:
 - **License:** Apache License 2.0
 - **Repository:** [https://github.com/apple/swift-protobuf](https://github.com/apple/swift-protobuf)
 
-### LiveKit UniFFI
+Delivered with UdentifyVC:
+
+### RustLiveKitFFI (LiveKit UniFFI)
 - **License:** Apache License 2.0
 - **Repository:** [https://github.com/livekit/livekit-uniffi-xcframework](https://github.com/livekit/livekit-uniffi-xcframework)
-
-Added by your app:
 
 ### LiveKitWebRTC
 - **License:** MIT License
